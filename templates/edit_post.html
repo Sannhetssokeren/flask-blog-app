@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %}{{ super() }} - Редактировать "{{ post.title }}"{% endblock %}
+
+{% block content %}
+    <h2>Редактировать пост "{{ post.title }}"</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.title.label(class="form-label") }}
+            {{ form.title(class="form-control") }}
+            {% for error in form.title.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            {{ form.content.label(class="form-label") }}
+            {{ form.content(class="form-control", rows="10") }}
+            {% for error in form.content.errors %}
+                <div class="text-danger small">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            {{ form.submit(class="btn btn-warning") }}
+        </div>
+    </form>
+    <form action="{{ url_for('delete_post', id=post.id) }}" method="POST" style="display:inline-block;">
+        <button type="submit" class="btn btn-danger" onclick="return confirm('Вы уверены, что хотите удалить этот пост?')">Удалить</button>
+    </form>
+{% endblock %}

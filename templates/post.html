@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}{{ super() }} - {{ post.title }}{% endblock %}
+
+{% block content %}
+    <article class="mb-4">
+        <h1>{{ post.title }}</h1>
+        <p class="text-muted">Автор: {{ post.author.username }}, {{ post.timestamp.strftime('%Y-%m-%d %H:%M') }}</p>
+        <div>{{ post.content|nl2br }}</div>
+    </article>
+    {% if current_user.is_authenticated and post.author == current_user %}
+        <a href="{{ url_for('edit_post', id=post.id) }}" class="btn btn-outline-secondary btn-sm">Редактировать</a>
+    {% endif %}
+    <a href="{{ url_for('index') }}" class="btn btn-link">← Назад к списку постов</a>
+{% endblock %}
